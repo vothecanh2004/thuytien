@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -33,6 +34,24 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: "."
+
+      # deploy-pages tra cuu artifact ngay sau khi upload nen hay bi "Found 0 artifact(s)"
+      # (actions/deploy-pages#451). Cho artifact xuat hien truoc khi deploy.
+      - name: Wait for artifact to be visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 12); do
+            count=$(gh api "/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=github-pages" --jq '.total_count' 2>/dev/null || echo 0)
+            if [ "$count" != "0" ]; then
+              echo "Artifact github-pages is visible (attempt $i)."
+              exit 0
+            fi
+            echo "Artifact github-pages not visible yet (attempt $i), waiting 5s..."
+            sleep 5
+          done
+          echo "::error::Artifact github-pages never became visible."
+          exit 1
 
       - name: Deploy to GitHub Pages
         id: deployment
