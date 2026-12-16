@@ -130,16 +130,16 @@
             background-color: #e8f3f9;
         }
 
-        /* Album ảnh tốt nghiệp (nhiều ảnh xếp so le) */
+        /* Album ảnh tốt nghiệp (lưới 2 cột đều nhau) */
         .album-photo {
             display: block;
             width: 100%;
+            aspect-ratio: 4 / 5;
             object-fit: cover;
             border-radius: 12px;
             border: 1px solid rgba(30, 53, 77, 0.14);
             box-shadow: 0 6px 16px -6px rgba(20, 40, 61, 0.28);
             background-color: #e8f3f9;
-            break-inside: avoid;
         }
 
         /* Nhịp đập nhẹ cho trái tim ngày 17 */
@@ -841,14 +841,14 @@
                 <p class="font-script text-[30px] leading-none text-[#9A7B4F] mt-[-6px]">Commemorative album</p>
             </div>
 
-            <!-- Nhiều ảnh xếp so le 2 cột -->
-            <div class="columns-2 gap-2.5">
-                <img id="album-photo-1" class="album-photo aspect-[4/5] mb-2.5" alt="Album tốt nghiệp 1">
-                <img id="album-photo-2" class="album-photo aspect-[3/4] mb-2.5" alt="Album tốt nghiệp 2">
-                <img id="album-photo-3" class="album-photo aspect-square mb-2.5" alt="Album tốt nghiệp 3">
-                <img id="album-photo-4" class="album-photo aspect-[3/4] mb-2.5" alt="Album tốt nghiệp 4">
-                <img id="album-photo-5" class="album-photo aspect-[4/5] mb-2.5" alt="Album tốt nghiệp 5">
-                <img id="album-photo-6" class="album-photo aspect-[4/5] mb-2.5" alt="Album tốt nghiệp 6">
+            <!-- Lưới 2 cột đều nhau -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <img id="album-photo-1" class="album-photo" alt="Album tốt nghiệp 1">
+                <img id="album-photo-2" class="album-photo" alt="Album tốt nghiệp 2">
+                <img id="album-photo-3" class="album-photo" alt="Album tốt nghiệp 3">
+                <img id="album-photo-4" class="album-photo" alt="Album tốt nghiệp 4">
+                <img id="album-photo-5" class="album-photo" alt="Album tốt nghiệp 5">
+                <img id="album-photo-6" class="album-photo" alt="Album tốt nghiệp 6">
             </div>
         </section>
 
