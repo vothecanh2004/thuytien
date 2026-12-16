@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Mời Lễ Tốt Nghiệp - Võ Thế Cảnh</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts hỗ trợ đầy đủ tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #f4fafd;
+            --plum-dark: #14283D;
+            --plum-main: #1E354D;
+            --plum-soft: #9A7B4F;
+            --rose-accent: #9A7B4F;
+            --rose-btn: #9A7B4F;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ddeaf1;
+            font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+            color: var(--plum-main);
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Khung chuẩn điện thoại 430px căn giữa */
+        .mobile-invitation {
+            width: 100%;
+            max-width: 430px;
+            background-color: var(--bg-paper);
+            /* Hiệu ứng vân giấy mỹ thuật nhẹ */
+            background-image: 
+                radial-gradient(rgba(30, 53, 77, 0.03) 1px, transparent 0),
+                radial-gradient(rgba(30, 53, 77, 0.025) 1px, transparent 0),
+                linear-gradient(180deg, #fbfdff 0%, #f2f9fc 50%, #f8fcfe 100%);
+            background-size: 24px 24px, 37px 37px, 100% 100%;
+            background-position: 0 0, 13px 17px, 0 0;
+            box-shadow: 0 20px 50px rgba(20, 40, 61, 0.14);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+        }
+
+        /* Hiệu ứng xuất hiện mượt mà khi cuộn */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Thẻ thư ngỏ nổi khối */
+        .letter-card {
+            background: linear-gradient(145deg, #f0f8fc 0%, #e8f3f9 100%);
+            box-shadow: 
+                0 12px 26px -6px rgba(20, 40, 61, 0.18),
+                0 4px 10px -2px rgba(20, 40, 61, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(30, 53, 77, 0.08);
+        }
+
+        /* Ba ảnh khoảnh khắc giữa phần địa điểm và lịch tháng */
+        .gallery-photo {
+            display: block;
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid rgba(30, 53, 77, 0.14);
+            box-shadow: 0 6px 16px -6px rgba(20, 40, 61, 0.28);
+            background-color: #e8f3f9;
+        }
+
+        /* Ảnh chữ nhật nằm ngang giữa lịch trình và countdown */
+        .timeline-photo {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid rgba(30, 53, 77, 0.14);
+            box-shadow: 0 8px 20px -8px rgba(20, 40, 61, 0.3);
+            background-color: #e8f3f9;
+        }
+
+        /* Ảnh kiểu polaroid gắn lệch ở góc dưới bên phải thư ngỏ */
+        .letter-photo {
+            position: absolute;
+            right: -18px;
+            bottom: -128px;
+            width: 128px;
+            margin: 0;
+            padding: 8px 8px 24px;
+            background: #fffdfa;
+            border-radius: 3px;
+            box-shadow: 0 10px 24px -8px rgba(20, 40, 61, 0.4);
+            transform: rotate(7deg);
+            z-index: 5;
+        }
+
+        .letter-photo img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            background-color: #e8f3f9;
+        }
+
+        /* Album ảnh tốt nghiệp (nhiều ảnh xếp so le) */
+        .album-photo {
+            display: block;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid rgba(30, 53, 77, 0.14);
+            box-shadow: 0 6px 16px -6px rgba(20, 40, 61, 0.28);
+            background-color: #e8f3f9;
+            break-inside: avoid;
+        }
+
+        /* Nhịp đập nhẹ cho trái tim ngày 17 */
+        @keyframes pulseHeart {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.07); }
+        }
+
+        .heart-highlight {
+            animation: pulseHeart 2.6s ease-in-out infinite;
+        }
+
+        /* Sóng nhạc khi đang phát */
+        @keyframes soundWave {
+            0%, 100% { transform: scale(1); box-shadow: 0 4px 15px rgba(30, 53, 77, 0.25); }
+            50% { transform: scale(1.06); box-shadow: 0 6px 20px rgba(154, 123, 79, 0.45); }
+        }
+
+        .music-playing {
+            animation: soundWave 2s infinite ease-in-out;
+        }
+
+        /* Custom Form Inputs */
+        .rsvp-input {
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.45);
+            border: 1.25px solid #B8C7D1;
+            color: #14283D;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            transition: all 0.25s ease;
+            outline: none;
+        }
+
+        .rsvp-input::placeholder {
+            color: #1E354D;
+            opacity: 0.9;
+        }
+
+        .rsvp-input:focus {
+            background-color: #ffffff;
+            border-color: #14283D;
+            box-shadow: 0 0 0 3px rgba(30, 53, 77, 0.12);
+        }
+
+        /* Nền rèm nhung đỏ rượu vang cho Footer */
+        .velvet-curtain-bg {
+            background-color: #1f060b;
+            background-image: 
+                radial-gradient(ellipse at 50% 35%, rgba(110, 22, 38, 0.45) 0%, rgba(26, 4, 9, 0.92) 75%),
+                repeating-linear-gradient(
+                    90deg,
+                    #24060c 0px,
+                    #3d0c16 8px,
+                    #1b0408 16px,
+                    #330912 24px
+                );
+        }
+        /* =====================================================
+           0. MỞ MÀN: ảnh tốt nghiệp + rèm đỏ đô trượt mở sang phải
+        ===================================================== */
+        .opening {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100svh;
+            min-height: 560px;
+            overflow: hidden;
+            background-color: #2a0710;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            text-align: center;
+        }
+
+        /* Ảnh nền tốt nghiệp: zoom-out nhẹ khi rèm mở */
+        .opening-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 28%;
+            transform: scale(1.14);
+            transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .opening.opened .opening-photo {
+            transform: scale(1);
+        }
+
+        /* Lớp tối giúp chữ luôn nổi rõ trên ảnh */
+        .opening::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(
+                180deg,
+                rgba(26, 5, 10, 0.42) 0%,
+                rgba(26, 5, 10, 0.12) 38%,
+                rgba(20, 3, 8, 0.72) 78%,
+                rgba(16, 2, 6, 0.9) 100%
+            );
+        }
+
+        /* Lớp rèm đỏ đô hơi trong suốt phủ kín ảnh:
+           gồm 2 tấm, tách đôi ở giữa rồi kéo mở sang 2 bên */
+        .opening-curtain {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            z-index: 3;
+            background: linear-gradient(
+                200deg,
+                rgba(74, 12, 32, 0.99) 0%,
+                rgba(48, 7, 20, 0.99) 48%,
+                rgba(26, 3, 10, 1) 100%
+            );
+            transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
+            will-change: transform;
+        }
+
+        .opening-curtain--left {
+            left: 0;
+            box-shadow: inset -22px 0 34px -14px rgba(12, 2, 5, 0.75);
+        }
+
+        .opening-curtain--right {
+            right: 0;
+            box-shadow: inset 22px 0 34px -14px rgba(12, 2, 5, 0.75);
+        }
+
+        .opening.curtain-open .opening-curtain--left {
+            transform: translateX(-100%);
+        }
+
+        .opening.curtain-open .opening-curtain--right {
+            transform: translateX(100%);
+        }
+
+        /* Biểu tượng mũ cử nhân vàng kem nằm chính giữa rèm */
+        .opening-cap {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 5;
+            width: 96px;
+            height: 96px;
+            transform: translate(-50%, -50%);
+            color: #f4e3bd;
+            filter: drop-shadow(0 6px 16px rgba(10, 2, 5, 0.55));
+            transition: opacity 0.55s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .opening-cap svg {
+            width: 100%;
+            height: 100%;
+            animation: capPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes capPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+        }
+
+        .opening.curtain-open .opening-cap {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.45);
+        }
+
+        /* Dải băng dọc mở dần từ trên xuống */
+        .opening-sash {
+            position: absolute;
+            left: 26px;
+            top: 46%;
+            z-index: 4;
+            width: 38px;
+            height: 208px;
+            margin-top: -104px;
+            border-radius: 3px;
+            background: linear-gradient(180deg, #8e3b56 0%, #6b1f38 55%, #470c1d 100%);
+            border: 1px solid rgba(226, 194, 137, 0.55);
+            box-shadow: 0 12px 28px rgba(18, 3, 7, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scaleY(0);
+            transform-origin: top center;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+        }
+
+        .opening-sash span {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            color: #f7e9c9;
+        }
+
+        .opening.sash-in .opening-sash {
+            opacity: 1;
+            transform: scaleY(1);
+        }
+
+        /* Chữ hiện lần lượt */
+        .opening-text {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            padding: 0 28px 56px;
+        }
+
+        .opening-line,
+        .opening-name {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .opening.text-in .opening-line,
+        .opening.text-in .opening-name {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .opening-line {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #f0dcbd;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+        }
+
+        .opening-name {
+            margin: 6px 0 10px;
+            font-size: 56px;
+            line-height: 1.05;
+            color: #fff6f1;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.6);
+        }
+
+        .opening-line--1 { transition-delay: 0s; }
+        .opening-line--2 { transition-delay: 0.2s; }
+        .opening-line--3 { transition-delay: 0.4s; }
+    </style>
+</head>
+<body>
+
+    <main class="mobile-invitation">
+
+        <!-- ==========================================
+             0. MỞ MÀN: RÈM ĐỎ ĐÔ TÁCH ĐÔI MỞ RA LỘ ẢNH TỐT NGHIỆP
+        =========================================== -->
+        <section id="opening" class="opening">
+            <!-- Ảnh nền mở màn: đổi ảnh trong biến GRADUATION_PHOTO ở phần <script> -->
+            <img
+                id="opening-photo"
+                class="opening-photo"
+                alt="Ảnh tốt nghiệp"
+            >
+
+            <!-- Rèm đỏ đô hơi trong suốt phủ kín ảnh: 2 tấm tách đôi mở sang 2 bên -->
+            <div class="opening-curtain opening-curtain--left"></div>
+            <div class="opening-curtain opening-curtain--right"></div>
+
+            <!-- Biểu tượng mũ cử nhân vàng kem ở chính giữa -->
+            <div class="opening-cap" aria-hidden="true">
+                <svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Thân mũ -->
+                    <path d="M32 54 V71 c0 9 14 15 28 15 s28 -6 28 -15 V54 L60 67 Z" fill="currentColor" opacity="0.92"/>
+                    <!-- Tấm vải mũ (mortarboard) -->
+                    <path d="M60 20 L111 45 L60 70 L9 45 Z" fill="currentColor"/>
+                    <path d="M60 20 L111 45 L60 70 L9 45 Z" fill="none" stroke="rgba(122,84,34,0.4)" stroke-width="1.5"/>
+                    <!-- Nút giữa -->
+                    <circle cx="60" cy="45" r="4.5" fill="rgba(122,84,34,0.45)"/>
+                    <!-- Tua rua -->
+                    <path d="M111 45 V76" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+                    <path d="M111 76 L105 92 L111 86 L117 92 Z" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <!-- Dải băng dọc -->
+            <div class="opening-sash">
+                <span>HUTECH · 2027</span>
+            </div>
+
+            <!-- Chữ hiện lên lần lượt -->
+            <div class="opening-text">
+                <p class="opening-line opening-line--1">Lễ tốt nghiệp</p>
+                <h1 class="opening-name font-script opening-line--2">Võ Thế Cảnh</h1>
+                <p class="opening-line opening-line--3">15 · 01 · 2027</p>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             1. PHẦN MỞ ĐẦU (HEADER)
+        =========================================== -->
+        <section id="invite-section" class="pt-9 pb-5 px-6 text-center reveal active">
+            <h2 class="text-[21px] tracking-[0.14em] font-medium uppercase text-[#1E354D] mb-6">
+                THÂN MỜI BẠN THỦY TIÊN
+            </h2>
+
+            <!-- Đường kẻ ngang mảnh -->
+            <div class="w-full h-[1px] bg-[#B8C7D1] mb-7"></div>
+
+            <p class="text-[16.5px] leading-[1.55] tracking-[0.04em] uppercase font-medium text-[#1E354D] mb-5">
+                ĐẾN THAM DỰ LỄ TỐT NGHIỆP CỦA<br>
+                TÂN CỬ NHÂN
+            </p>
+
+            <!-- Tên Tân Cử Nhân viết hoa mỹ -->
+            <div class="my-4 py-1 select-none">
+                <h1 class="font-script text-[54px] leading-[1.08] text-[#9A7B4F] font-normal drop-shadow-[0_1px_1px_rgba(154,123,79,0.18)]">
+                    <span class="block -ml-4">Võ Thế</span>
+                    <span class="block ml-7 -mt-1">Cảnh</span>
+                </h1>
+            </div>
+
+            <!-- Thời gian -->
+            <p class="text-[16px] tracking-[0.06em] uppercase font-semibold text-[#1E354D] mt-6 mb-4">
+                VÀO 7:30, THỨ SÁU
+            </p>
+
+            <!-- Khối ngày nổi bật: THÁNG 10 | 17 | NĂM 2026 -->
+            <div class="flex items-center justify-center gap-3.5 max-w-[360px] mx-auto my-2">
+                <!-- Cột trái: THÁNG 10 -->
+                <div class="flex-1 py-2 border-t border-b border-[#B8C7D1]">
+                    <span class="text-[16px] tracking-[0.06em] uppercase font-medium text-[#1E354D] whitespace-nowrap">
+                        THÁNG 1
+                    </span>
+                </div>
+
+                <!-- Số 17 lớn ở giữa -->
+                <div class="px-1">
+                    <span class="text-[64px] leading-none font-normal text-[#9A7B4F] tracking-tight block -mt-1">
+                        15
+                    </span>
+                </div>
+
+                <!-- Cột phải: NĂM 2026 -->
+                <div class="flex-1 py-2 border-t border-b border-[#B8C7D1]">
+                    <span class="text-[16px] tracking-[0.06em] uppercase font-medium text-[#1E354D] whitespace-nowrap">
+                        NĂM 2027
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             2. ĐỊA ĐIỂM & CHỈ ĐƯỜNG
+        =========================================== -->
+        <section class="pt-3 pb-7 px-6 text-center reveal">
+            <p class="text-[16.5px] font-medium text-[#1E354D] mb-1">
+                Tổ chức tại
+            </p>
+            <h3 class="text-[22px] tracking-[0.03em] font-semibold uppercase text-[#1E354D] mb-1.5">
+                ĐẠI HỌC CÔNG NGHỆ THÀNH PHỐ hỒ CHÍ MINH
+            </h3>
+            <p class="text-[14.5px] leading-[1.45] text-[#1E354D] max-w-[290px] mx-auto mb-4">
+                10/80c Song Hành Xa Lộ Hà Nội, Tăng Nhơn Phú<br>
+                Tp. Hồ Chí Minh
+            </p>
+
+            <!-- Nút Chỉ đường mở Google Maps -->
+            <a href="https://maps.app.goo.gl/yxT3u1VfGnyrhL8BA" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="inline-flex flex-col items-center group cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95">
+                <!-- Icon Pin bản đồ màu đỏ mận -->
+                <svg class="w-7 h-7 text-[#1E354D] mb-1 transition-transform duration-300 group-hover:-translate-y-1" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                <span class="text-[13.5px] tracking-[0.08em] uppercase font-semibold text-[#1E354D] border-b border-transparent group-hover:border-[#1E354D]">
+                    CHỈ ĐƯỜNG
+                </span>
+            </a>
+        </section>
+
+        <!-- ==========================================
+             2.5. BA ẢNH KHOẢNH KHẮC
+             Đổi ảnh trong biến GALLERY_PHOTOS ở phần <script>
+        =========================================== -->
+        <section class="pt-2 pb-6 px-6 reveal">
+            <div class="grid grid-cols-3 gap-2.5 max-w-[350px] mx-auto">
+                <img id="gallery-photo-1" class="gallery-photo" alt="Khoảnh khắc 1">
+                <img id="gallery-photo-2" class="gallery-photo" alt="Khoảnh khắc 2">
+                <img id="gallery-photo-3" class="gallery-photo" alt="Khoảnh khắc 3">
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. LỊCH THÁNG 10/2026
+        =========================================== -->
+        <section class="pt-4 pb-8 px-6 text-center reveal">
+            <h2 class="font-script text-[44px] text-[#1E354D] font-normal mb-4">
+                Tháng 1
+            </h2>
+
+            <!-- Bảng lịch tháng 10 năm 2026 (Ngày 1 rơi vào Thứ Năm - THU) -->
+            <div class="max-w-[350px] mx-auto">
+                <!-- Header các ngày trong tuần -->
+                <div class="grid grid-cols-7 gap-1 text-[11.5px] tracking-[0.06em] font-semibold text-[#1E354D] mb-3">
+                    <div>MON</div>
+                    <div>TUE</div>
+                    <div>WED</div>
+                    <div>THU</div>
+                    <div>FRI</div>
+                    <div>SAT</div>
+                    <div>SUN</div>
+                </div>
+
+                <!-- Các ngày trong tháng -->
+                <div class="grid grid-cols-7 gap-y-2.5 gap-x-1 text-[15.5px] text-[#1E354D] items-center justify-items-center font-medium">
+                    <!-- Tuần 1: Trống Mon, Tue, Wed -->
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div class="h-8 flex items-center justify-center">1</div>
+                    <div class="h-8 flex items-center justify-center">2</div>
+                    <div class="h-8 flex items-center justify-center">3</div>
+                    <div class="h-8 flex items-center justify-center">4</div>
+
+                    <!-- Tuần 2 -->
+                    <div class="h-8 flex items-center justify-center">5</div>
+                    <div class="h-8 flex items-center justify-center">6</div>
+                    <div class="h-8 flex items-center justify-center">7</div>
+                    <div class="h-8 flex items-center justify-center">8</div>
+                    <div class="h-8 flex items-center justify-center">9</div>
+                    <div class="h-8 flex items-center justify-center">10</div>
+                    <div class="h-8 flex items-center justify-center">11</div>
+
+                    <!-- Tuần 3 (Có ngày 15 được khoanh trái tim) -->
+                    <div class="h-8 flex items-center justify-center">12</div>
+                    <div class="h-8 flex items-center justify-center">13</div>
+                    <div class="h-8 flex items-center justify-center">14</div>
+                    <div class="relative h-8 w-8 flex items-center justify-center font-bold text-[#14283D]">
+                        <!-- Trái tim viền đỏ mận khoanh tròn ngày 15 -->
+                        <svg class="heart-highlight absolute left-1/2 top-1/2 w-[38px] h-[36px] pointer-events-none" viewBox="0 0 40 36" fill="none">
+                            <path d="M20 33.2C20 33.2 3.5 22.8 3.5 11.4C3.5 6.4 7.4 2.8 12.1 2.8C15.3 2.8 18.2 4.5 20 7.1C21.8 4.5 24.7 2.8 27.9 2.8C32.6 2.8 36.5 6.4 36.5 11.4C36.5 22.8 20 33.2 20 33.2Z" 
+                                  stroke="#14283D" 
+                                  stroke-width="1.65" 
+                                  stroke-linecap="round" 
+                                  stroke-linejoin="round"/>
+                        </svg>
+                        <span class="relative z-10 -mt-0.5">15</span>
+                    </div>
+                    <div class="h-8 flex items-center justify-center">16</div>
+                    <div class="h-8 flex items-center justify-center">17</div>
+                    <div class="h-8 flex items-center justify-center">18</div>
+
+                    <!-- Tuần 4 -->
+                    <div class="h-8 flex items-center justify-center">19</div>
+                    <div class="h-8 flex items-center justify-center">20</div>
+                    <div class="h-8 flex items-center justify-center">21</div>
+                    <div class="h-8 flex items-center justify-center">22</div>
+                    <div class="h-8 flex items-center justify-center">23</div>
+                    <div class="h-8 flex items-center justify-center">24</div>
+                    <div class="h-8 flex items-center justify-center">25</div>
+
+                    <!-- Tuần 5 -->
+                    <div class="h-8 flex items-center justify-center">26</div>
+                    <div class="h-8 flex items-center justify-center">27</div>
+                    <div class="h-8 flex items-center justify-center">28</div>
+                    <div class="h-8 flex items-center justify-center">29</div>
+                    <div class="h-8 flex items-center justify-center">30</div>
+                    <div class="h-8 flex items-center justify-center">31</div>
+                    <div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. LỊCH TRÌNH (TIMELINE)
+        =========================================== -->
+        <section class="pt-3 pb-9 px-6 reveal">
+            <h2 class="font-script text-[44px] text-[#1E354D] text-center font-normal mb-6">
+                Lịch trình
+            </h2>
+
+            <div class="relative max-w-[350px] mx-auto py-2">
+                <!-- Trục dọc ở giữa -->
+                <div class="absolute left-1/2 top-0 bottom-0 w-[1.5px] bg-[#B8C7D1] -translate-x-1/2"></div>
+
+                <!-- Mốc 1: 13:00 - Làm lễ tốt nghiệp -->
+                <div class="relative grid grid-cols-2 items-center mb-11">
+                    <!-- Bên trái: Icon mũ cử nhân + cuộn bằng tốt nghiệp -->
+                    <div class="pr-6 flex justify-end">
+                        <svg class="w-[62px] h-[54px] text-[#1E354D]" viewBox="0 0 80 68" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Mũ cử nhân -->
+                            <polygon points="44,8 74,18 44,29 14,18" />
+                            <path d="M25,22.5 V31 C25,35 33.5,38 44,38 C54.5,38 63,35 63,31 V22.5" />
+                            <!-- Dây tua rua -->
+                            <path d="M44,18 L61,25 V37" />
+                            <path d="M61,37 L59,43 M61,37 L61,44 M61,37 L63,43" />
+                            <!-- Cuộn bằng tốt nghiệp bên dưới -->
+                            <path d="M12,37 L53,53 C56,54.2 59,52 59.5,49 C60,46 58,43.5 55,42.3 L14,26.3 C11,25.2 8.5,27.5 8,30.5 C7.5,33.5 9.2,35.8 12,37 Z" fill="#f4fafd"/>
+                            <ellipse cx="55.5" cy="47.8" rx="3.2" ry="5.2" transform="rotate(20 55.5 47.8)" />
+                            <!-- Nơ ruy băng buộc bằng -->
+                            <path d="M31,33 L27,44 M35,34.5 L31,45.5" />
+                            <path d="M29,43 C24,41 21,45 25,48 C27.5,49.5 29,46 29,43 Z" fill="#f4fafd"/>
+                            <path d="M29,43 C34,42 36,47 32,49 C29.5,50 29,46 29,43 Z" fill="#f4fafd"/>
+                            <path d="M28,46 L24,54 M30,46 L32,55" />
+                        </svg>
+                    </div>
+
+                    <!-- Chấm tròn trên trục giữa -->
+                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#9A7B4F] ring-2 ring-[#f4fafd]"></div>
+
+                    <!-- Bên phải: Giờ & Nội dung -->
+                    <div class="pl-6 text-left">
+                        <div class="text-[21px] font-medium text-[#1E354D] leading-tight">
+                            7:30
+                        </div>
+                        <div class="text-[15.5px] text-[#1E354D] mt-0.5">
+                            Làm lễ tốt nghiệp
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mốc 2: 16:30 - Chụp ảnh kỷ niệm -->
+                <div class="relative grid grid-cols-2 items-center">
+                    <!-- Bên trái: Giờ & Nội dung -->
+                    <div class="pr-6 text-right">
+                        <div class="text-[21px] font-medium text-[#1E354D] leading-tight">
+                            9:00
+                        </div>
+                        <div class="text-[15.5px] text-[#1E354D] mt-0.5">
+                            Chụp ảnh kỷ niệm
+                        </div>
+                    </div>
+
+                    <!-- Chấm tròn trên trục giữa -->
+                    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#9A7B4F] ring-2 ring-[#f4fafd]"></div>
+
+                    <!-- Bên phải: Icon máy ảnh nét mảnh -->
+                    <div class="pl-6 flex justify-start">
+                        <svg class="w-[54px] h-[44px] text-[#1E354D]" viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Thân máy ảnh -->
+                            <rect x="6" y="13" width="52" height="33" rx="5" />
+                            <!-- Cụm đèn flash / ngắm trên đỉnh -->
+                            <path d="M22,13 L25,7 H39 L42,13" />
+                            <!-- Nút bấm chụp bên trái -->
+                            <path d="M12,13 V10.5 H18 V13" />
+                            <!-- Ống kính -->
+                            <circle cx="32" cy="29.5" r="10.5" />
+                            <circle cx="32" cy="29.5" r="7" />
+                            <!-- Ánh phản chiếu ống kính -->
+                            <path d="M28.5,26 A5,5 0 0,1 33.5,25" />
+                            <!-- Đèn cảm biến nhỏ -->
+                            <circle cx="49" cy="19.5" r="1.5" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4.5. ẢNH CHỮ NHẬT NẰM NGANG
+             Đổi ảnh trong biến TIMELINE_PHOTO ở phần <script>
+        =========================================== -->
+        <section class="pt-2 pb-7 px-6 reveal">
+            <img id="timeline-photo" class="timeline-photo" alt="Khoảnh khắc tốt nghiệp">
+        </section>
+
+        <!-- ==========================================
+             5. ĐỒNG HỒ ĐẾM NGƯỢC (COUNTDOWN)
+        =========================================== -->
+        <section class="pt-3 pb-7 px-6 text-center reveal">
+            <h2 class="text-[26px] tracking-[0.08em] font-normal uppercase text-[#1E354D] mb-3">
+                COUNTDOWN
+            </h2>
+
+            <div class="flex items-start justify-center gap-3 text-[#1E354D]">
+                <!-- Ngày -->
+                <div class="flex flex-col items-center min-w-[48px]">
+                    <span id="cd-days" class="text-[31px] leading-none font-normal text-[#9A7B4F]">02</span>
+                    <span class="text-[13.5px] font-semibold text-[#14283D] mt-1.5">Ngày</span>
+                </div>
+
+                <span class="text-[26px] leading-none text-[#9A7B4F] pt-0.5">:</span>
+
+                <!-- Giờ -->
+                <div class="flex flex-col items-center min-w-[48px]">
+                    <span id="cd-hours" class="text-[31px] leading-none font-normal text-[#9A7B4F]">09</span>
+                    <span class="text-[13.5px] font-semibold text-[#14283D] mt-1.5">Giờ</span>
+                </div>
+
+                <span class="text-[26px] leading-none text-[#9A7B4F] pt-0.5">:</span>
+
+                <!-- Phút -->
+                <div class="flex flex-col items-center min-w-[48px]">
+                    <span id="cd-minutes" class="text-[31px] leading-none font-normal text-[#9A7B4F]">03</span>
+                    <span class="text-[13.5px] font-semibold text-[#14283D] mt-1.5">Phút</span>
+                </div>
+
+                <span class="text-[26px] leading-none text-[#9A7B4F] pt-0.5">:</span>
+
+                <!-- Giây -->
+                <div class="flex flex-col items-center min-w-[48px]">
+                    <span id="cd-seconds" class="text-[31px] leading-none font-normal text-[#9A7B4F]">17</span>
+                    <span class="text-[13.5px] font-semibold text-[#14283D] mt-1.5">Giây</span>
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- ==========================================
+             6. THƯ NGỎ (MESSAGE CARD) & MŨ VÀNG ĐỒNG 3D
+        =========================================== -->
+        <section class="pt-4 pb-40 px-7 reveal">
+            <div class="letter-card relative rounded-[2px] px-5 pt-7 pb-[104px] text-center">
+                
+                <!-- Mũ tốt nghiệp 3D màu vàng đồng (Gold) gắn nghiêng góc trên bên phải -->
+                <div class="absolute -top-7 -right-5 w-[82px] h-[74px] pointer-events-none drop-shadow-[0_6px_8px_rgba(92,58,20,0.28)]" style="transform: rotate(16deg);">
+                    <svg viewBox="0 0 120 100" fill="none">
+                        <defs>
+                            <!-- Gradient bề mặt đỉnh mũ -->
+                            <linearGradient id="goldTop" x1="10" y1="15" x2="105" y2="55" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#f7e2a8"/>
+                                <stop offset="45%" stop-color="#dfb464"/>
+                                <stop offset="100%" stop-color="#b88435"/>
+                            </linearGradient>
+                            <!-- Gradient phần chóp mũ dưới -->
+                            <linearGradient id="goldBase" x1="30" y1="40" x2="88" y2="68" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#b58032"/>
+                                <stop offset="50%" stop-color="#e3ba6b"/>
+                                <stop offset="100%" stop-color="#8c5c19"/>
+                            </linearGradient>
+                            <!-- Gradient tua rua -->
+                            <linearGradient id="goldTassel" x1="80" y1="35" x2="98" y2="85" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#f5dc9b"/>
+                                <stop offset="55%" stop-color="#c99642"/>
+                                <stop offset="100%" stop-color="#8a5a18"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Phần đế ôm đầu -->
+                        <path d="M32 42 L32 61 C32 68 45 73 60 73 C75 73 88 68 88 61 L88 42 Z" fill="url(#goldBase)"/>
+                        <!-- Bóng đổ dưới vành mũ -->
+                        <polygon points="60,14 112,36 60,56 8,36" fill="#9c6b24" transform="translate(0, 2.5)"/>
+                        <!-- Mặt phẳng chóp mũ vuông nghiêng -->
+                        <polygon points="60,13 112,35 60,55 8,35" fill="url(#goldTop)" stroke="#f9e9bd" stroke-width="0.8"/>
+                        <!-- Cúc giữa mũ -->
+                        <ellipse cx="60" cy="34" rx="4.5" ry="2.5" fill="#f9e6b3" stroke="#9e6d25" stroke-width="0.7"/>
+                        <!-- Dây tua rua rủ xuống -->
+                        <path d="M60 34 Q78 40 91 54" stroke="#f3d58d" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="91" cy="56" r="3" fill="#e5b864"/>
+                        <!-- Chùm tua rua vàng -->
+                        <path d="M89 58 L84 82 L97 82 L93 58 Z" fill="url(#goldTassel)"/>
+                        <line x1="88" y1="60" x2="86" y2="82" stroke="#8a5a18" stroke-width="0.7"/>
+                        <line x1="91" y1="60" x2="90.5" y2="82" stroke="#f7e2a8" stroke-width="0.7"/>
+                        <line x1="93" y1="60" x2="94.5" y2="82" stroke="#8a5a18" stroke-width="0.7"/>
+                    </svg>
+                </div>
+
+                <!-- Nội dung thư ngỏ -->
+                <div class="space-y-4 text-[14.5px] leading-[1.6] text-[#1E354D] font-medium">
+                    <p>
+                        Một hành trình tại Trường Đại học Công nghệ TP. Hồ Chí Minh (HUTECH) đã khép lại bằng những ngày tháng đáng nhớ, từ những bỡ ngỡ ban đầu đến lúc trưởng thành hơn sau từng bài học, thử thách và trải nghiệm.
+                    </p>
+                    <p>
+                        Cảm ơn gia đình, bạn bè và anh chị em thân iu đã luôn quan tâm, 
+                        giúp đỡ và đồng hành. Chính những sự hỗ trợ và chia sẻ ấy đã khiến 
+                        hành trình đại học của mình trở nên ý nghĩa hơn rất nhiều. Và đặc biệt 
+                        cảm ơn Tiên đã xuất hiện trong đoạn thanh xuân rực rỡ này, dù có nhiều lúc 
+                        làm nhau buồn, hàng triệu cách rời đi nhưng ta vẫn chọn lời xin lỗi trân thành 
+                        cho đối phương. Mong chúng ta sau này vẫn là những người bạn tốt với nhau dù như 
+                        nào, dù có bao xa thì chúng ta vẫn hướng về nhau, Chúc nhau thành công trong con đường
+                        mà ta đã chọn.
+                    </p>
+                    <p>
+                        Tấm bằng tốt nghiệp hôm nay không chỉ là kết quả của những năm tháng nỗ lực, mà còn là cột mốc mở ra một hành trình mới với nhiều cơ hội đang chờ mình phía trước.                                                                                                                                               
+                    </p>
+                </div>
+
+                <!-- Ảnh kiểu polaroid gắn lệch góc dưới bên phải thư ngỏ -->
+                <figure class="letter-photo">
+                    <img id="letter-photo" alt="Ảnh tốt nghiệp">
+                </figure>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             6.5. ALBUM ẢNH TỐT NGHIỆP
+             Đổi ảnh trong biến ALBUM_PHOTOS ở phần <script>
+        =========================================== -->
+        <section class="pt-2 pb-8 px-6 reveal">
+            <!-- Tiêu đề album -->
+            <div class="text-right mb-4 pr-1">
+                <p class="font-serif-elegant text-[44px] font-semibold leading-none text-[#dfae5f]">2026</p>
+                <p class="font-script text-[30px] leading-none text-[#9A7B4F] mt-[-6px]">Commemorative album</p>
+            </div>
+
+            <!-- Nhiều ảnh xếp so le 2 cột -->
+            <div class="columns-2 gap-2.5">
+                <img id="album-photo-1" class="album-photo aspect-[4/5] mb-2.5" alt="Album tốt nghiệp 1">
+                <img id="album-photo-2" class="album-photo aspect-[3/4] mb-2.5" alt="Album tốt nghiệp 2">
+                <img id="album-photo-3" class="album-photo aspect-square mb-2.5" alt="Album tốt nghiệp 3">
+                <img id="album-photo-4" class="album-photo aspect-[3/4] mb-2.5" alt="Album tốt nghiệp 4">
+                <img id="album-photo-5" class="album-photo aspect-[4/5] mb-2.5" alt="Album tốt nghiệp 5">
+                <img id="album-photo-6" class="album-photo aspect-[4/5] mb-2.5" alt="Album tốt nghiệp 6">
+            </div>
+        </section>
+
+        <!-- ==========================================
+             7. XÁC NHẬN THAM DỰ (RSVP FORM)
+        =========================================== -->
+        <section class="pt-2 pb-8 px-6 text-center reveal">
+            <p class="text-[14.5px] leading-[1.55] text-[#1E354D] font-medium mb-5">
+                Rất mong có Tiên đến chung vui cùng tui!<br>
+                Xin vui lòng xác nhận sự có mặt của bạn để mình chuẩn bị đón tiếp một cách chu đáo nhất.<br>
+                Xin cảm ơn!
+            </p>
+
+            <form id="rsvp-form" class="space-y-3.5 text-left" novalidate>
+                <!-- Tên của bạn -->
+                <div>
+                    <input 
+                        type="text" 
+                        id="guest-name" 
+                        placeholder="Tên của bạn" 
+                        required
+                        class="rsvp-input rounded-full px-5 py-2.5"
+                    >
+                </div>
+
+                <!-- Lời chúc -->
+                <div>
+                    <textarea 
+                        id="guest-wish" 
+                        rows="4" 
+                        placeholder="Gửi lời chúc đến tân cử nhân" 
+                        class="rsvp-input rounded-[18px] px-5 py-3 resize-none"
+                    ></textarea>
+                </div>
+
+                <!-- Dropdown chọn tham dự -->
+                <div class="relative">
+                    <select 
+                        id="guest-attendance" 
+                        class="rsvp-input rounded-full px-5 py-2.5 appearance-none cursor-pointer pr-10"
+                    >
+                        <option value="" disabled selected>Bạn sẽ đến chứ?</option>
+                        <option value="yes">Có, mình chắc chắn sẽ tham dự</option>
+                        <option value="maybe">Mình sẽ cố gắng sắp xếp đến nhé</option>
+                        <option value="no">Rất tiếc, mình bận mất rồi</option>
+                    </select>
+                    <!-- Mũi tên dropdown tùy chỉnh -->
+                    <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-[#1E354D]">
+                        <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Nút XÁC NHẬN -->
+                <div class="pt-1">
+                    <button 
+                        type="submit"
+                        class="w-full rounded-full py-2.5 px-6 bg-[#9A7B4F] hover:bg-[#7E6339] active:scale-[0.99] text-white font-semibold tracking-[0.08em] text-[15.5px] uppercase shadow-md transition-all duration-200 cursor-pointer"
+                    >
+                        XÁC NHẬN
+                    </button>
+                </div>
+            </form>
+
+            <!-- Hộp thông báo sau khi gửi RSVP (Thay thế hoàn toàn alert()) -->
+            <div id="rsvp-feedback" class="hidden mt-4 p-4 rounded-2xl bg-white/80 border border-[#B8C7D1] text-[#14283D] text-[14.5px] shadow-sm transition-all">
+                <p id="rsvp-feedback-text" class="font-medium"></p>
+            </div>
+
+            <!-- Danh sách lời chúc đã gửi (Hiển thị tinh tế khi có khách gửi lời chúc) -->
+            <div id="wishes-container" class="hidden mt-5 text-left">
+                <div class="text-center text-[13px] uppercase tracking-[0.1em] text-[#1E354D] font-semibold mb-2.5">
+                    — Khu vực lời chúc —
+                </div>
+                <div id="wishes-list" class="space-y-2.5 max-h-[210px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- Họa tiết đường lượn sóng kèm mũ cử nhân nét mảnh bên dưới nút -->
+            <div class="mt-6 flex justify-center">
+                <svg class="w-[220px] h-[38px] text-[#1E354D]" viewBox="0 0 240 42" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Đường lượn sóng trái -->
+                    <path d="M12,21 Q38,29 64,20 T102,19" />
+                    <!-- Đường lượn sóng phải -->
+                    <path d="M138,19 Q164,12 188,21 T228,19" />
+                    <!-- Mũ cử nhân nét mảnh ở giữa -->
+                    <polygon points="120,9 144,16 120,24 96,16" fill="#f4fafd" />
+                    <path d="M105,19.5 V27 C105,30 111.5,32 120,32 C128.5,32 135,30 135,27 V19.5" />
+                    <!-- Dây tua rua -->
+                    <path d="M107,18 L103,23 V32" />
+                    <path d="M103,32 L101.5,36 H104.5 L103,32 Z" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             8. FOOTER ẢNH & LỜI CẢM ƠN
+        =========================================== -->
+        <footer class="velvet-curtain-bg relative w-full min-h-[430px] overflow-hidden text-white flex flex-col items-center justify-center py-9 px-6 text-center select-none">
+            
+            <!-- Ánh đèn sân khấu mờ ảo phía sau (không phủ lên ảnh) -->
+            <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_42%,rgba(255,220,210,0.16)_0%,rgba(25,4,8,0.65)_65%,rgba(15,2,5,0.92)_100%)]"></div>
+            <div class="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#1e050a]/75 via-[#2a0810]/45 to-[#160307]/85"></div>
+
+            <!-- Chữ viết tay "Hẹn gặp" ở trên -->
+            <div class="relative z-10 pt-1">
+                <h3 class="font-script text-[36px] text-[#f7e9ec] font-normal tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]">
+                    Hẹn gặp
+                </h3>
+            </div>
+
+            <!-- Ảnh thu nhỏ: nằm dưới "Hẹn gặp" và trên dòng "Sự hiện diện..." -->
+           <img
+    id="footer-photo"
+    alt="Ảnh tốt nghiệp"
+    onerror="this.style.display='none'"
+    class="relative z-10 w-[260px] h-auto my-5 [filter:drop-shadow(1px_0_0_#fff)_drop-shadow(-1px_0_0_#fff)_drop-shadow(0_1px_0_#fff)_drop-shadow(0_-1px_0_#fff)_drop-shadow(1px_1px_0_#fff)_drop-shadow(-1px_-1px_0_#fff)_drop-shadow(1px_-1px_0_#fff)_drop-shadow(-1px_1px_0_#fff)]"
+>
+
+            <!-- Lời cảm ơn & Thank you! ở dưới -->
+            <div class="relative z-10 pb-2 max-w-[360px]">
+                <p class="text-[15.5px] leading-[1.55] text-[#fdf4f6] font-normal drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] mb-3">
+                    Sự hiện diện của Tiên chính là món quà ý nghĩa nhất mà mình vô cùng trân quý trong ngày vui này
+                </p>
+                <div class="font-script text-[48px] leading-none text-[#fff5f7] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                    Thank you!
+                </div>
+            </div>
+        </footer>
+
+        <!-- Nút bật/tắt nhạc nền cố định ở góc dưới bên phải khung điện thoại -->
+        <div class="fixed bottom-5 right-5 sm:right-[calc(50%-195px)] z-50">
+            <button 
+                id="music-toggle" 
+                type="button"
+                aria-label="Bật hoặc tắt nhạc nền"
+                title="Bật / Tắt nhạc nền"
+                class="w-12 h-12 rounded-full bg-[#fdf6e9] hover:bg-white text-[#2b1a1e] shadow-[0_4px_16px_rgba(0,0,0,0.3)] flex items-center justify-center transition-all duration-300 cursor-pointer border border-[#e6d5b8]"
+            >
+                <!-- Icon loa đang tắt (Mặc định) -->
+                <svg id="icon-sound-off" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+
+                <!-- Icon loa đang phát -->
+                <svg id="icon-sound-on" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        /* ==========================================================
+           ẢNH TỐT NGHIỆP (mở màn)
+           Đổi giá trị dưới đây thành tên file ảnh của bạn — ảnh để
+           cùng thư mục với file index.html, ví dụ:
+               const GRADUATION_PHOTO = 'tot-nghiep.jpg';
+        =========================================================== */
+        const GRADUATION_PHOTO = 'images/1.jpg';
+
+        /* ==========================================================
+           BA ẢNH KHOẢNH KHẮC (giữa Địa điểm và Lịch tháng)
+           Đổi thành tên file ảnh của bạn trong cùng thư mục, ví dụ:
+               const GALLERY_PHOTOS = ['2.jpg', '3.jpg', '4.jpg'];
+        =========================================================== */
+        const GALLERY_PHOTOS = ['images/2.jpg', 'images/3.jpg', 'images/4.jpg'];
+
+        /* ==========================================================
+           ẢNH CHỮ NHẬT NẰM NGANG (giữa Lịch trình và Countdown)
+           Đổi thành tên file ảnh của bạn, ví dụ: 'images/5.jpg'
+        =========================================================== */
+        const TIMELINE_PHOTO = 'images/5.jpg';
+
+        /* ==========================================================
+           ẢNH GẮN GÓC THƯ NGỎ (polaroid)
+           Đổi thành tên file ảnh của bạn, ví dụ: 'images/6.jpg'
+        =========================================================== */
+        const LETTER_PHOTO = 'images/6.jpg';
+
+        /* ==========================================================
+           ALBUM ẢNH TỐT NGHIỆP (nhiều ảnh bên dưới thư ngỏ)
+           Thêm/bớt phần tử tuỳ số ảnh bạn có
+        =========================================================== */
+        const ALBUM_PHOTOS = [
+            'images/7.jpg',
+            'images/8.jpg',
+            'images/9.jpg',
+            'images/10.jpg',
+            'images/11.jpg',
+            'images/12.jpg'
+        ];
+
+        /* ==========================================================
+           ẢNH PHẦN "HẸN GẶP" (footer cuối thiệp)
+           Đổi thành tên file ảnh của bạn, ví dụ: 'images/13.jpg'
+        =========================================================== */
+        const FOOTER_PHOTO = 'images/13.png';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            /* Gán ảnh tốt nghiệp cho phần mở màn */
+            document.getElementById('opening-photo').src = GRADUATION_PHOTO;
+
+            /* Gán 3 ảnh khoảnh khắc */
+            GALLERY_PHOTOS.forEach((src, index) => {
+                const photo = document.getElementById(`gallery-photo-${index + 1}`);
+                if (photo) photo.src = src;
+            });
+
+            /* Gán ảnh chữ nhật nằm ngang */
+            document.getElementById('timeline-photo').src = TIMELINE_PHOTO;
+
+            /* Gán ảnh gắn góc thư ngỏ */
+            document.getElementById('letter-photo').src = LETTER_PHOTO;
+
+            /* Gán các ảnh album */
+            ALBUM_PHOTOS.forEach((src, index) => {
+                const photo = document.getElementById(`album-photo-${index + 1}`);
+                if (photo) photo.src = src;
+            });
+
+            /* Gán ảnh phần "Hẹn gặp" ở footer */
+            document.getElementById('footer-photo').src = FOOTER_PHOTO;
+
+            /* =====================================================
+               1. HIỆU ỨNG CUỘN MƯỢT MÀ (INTERSECTION OBSERVER)
+            ===================================================== */
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            /* =====================================================
+               2. ĐỒNG HỒ ĐẾM NGƯỢC LIVE (REAL-TIME)
+               Mỗi giây tính lại khoảng cách giữa thời điểm hiện tại
+               thực tế và mốc ngày giờ tốt nghiệp -> luôn chính xác,
+               kể cả khi tải lại trang hay xem trên thiết bị khác.
+            ===================================================== */
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minutesEl = document.getElementById('cd-minutes');
+            const secondsEl = document.getElementById('cd-seconds');
+
+            // MỐC NGÀY GIỜ TỐT NGHIỆP (theo giờ máy người xem)
+            // Cú pháp: new Date(năm, tháng - 1, ngày, giờ, phút, giây)
+            // Ví dụ: 07:30 ngày 15/01/2027 => new Date(2027, 0, 15, 7, 30, 0)
+            // (Tháng tính từ 0: 0 = tháng 1, 9 = tháng 10, ...)
+            const GRADUATION_TIME = new Date(2027, 0, 15, 7, 30, 0).getTime();
+
+            function padZero(num) {
+                return String(num).padStart(2, '0');
+            }
+
+            function updateCountdownDisplay() {
+                // Chênh lệch (giây) giữa mốc tốt nghiệp và thời điểm hiện tại
+                let remainingSeconds = Math.floor((GRADUATION_TIME - Date.now()) / 1000);
+                if (remainingSeconds < 0) {
+                    remainingSeconds = 0;
+                }
+
+                const days = Math.floor(remainingSeconds / 86400);
+                const hours = Math.floor((remainingSeconds % 86400) / 3600);
+                const minutes = Math.floor((remainingSeconds % 3600) / 60);
+                const seconds = remainingSeconds % 60;
+
+                daysEl.textContent = padZero(days);
+                hoursEl.textContent = padZero(hours);
+                minutesEl.textContent = padZero(minutes);
+                secondsEl.textContent = padZero(seconds);
+            }
+
+            updateCountdownDisplay();
+            setInterval(updateCountdownDisplay, 1000);
+
+            /* =====================================================
+               3. XỬ LÝ FORM XÁC NHẬN THAM DỰ (RSVP) & LƯU LỜI CHÚC
+            ===================================================== */
+            const rsvpForm = document.getElementById('rsvp-form');
+            const nameInput = document.getElementById('guest-name');
+            const wishInput = document.getElementById('guest-wish');
+            const attendanceSelect = document.getElementById('guest-attendance');
+            const feedbackBox = document.getElementById('rsvp-feedback');
+            const feedbackText = document.getElementById('rsvp-feedback-text');
+            const wishesContainer = document.getElementById('wishes-container');
+            const wishesList = document.getElementById('wishes-list');
+
+            // Tải các lời chúc đã lưu trước đó trong localStorage (nếu có)
+            const STORAGE_KEY = 'bao_tien_graduation_wishes_v1';
+            let savedWishes = [];
+            try {
+                savedWishes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch (e) {
+                savedWishes = [];
+            }
+
+            function renderWishes() {
+                if (savedWishes.length === 0) {
+                    wishesContainer.classList.add('hidden');
+                    return;
+                }
+                wishesContainer.classList.remove('hidden');
+                wishesList.innerHTML = '';
+
+                savedWishes.slice().reverse().forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'p-3 rounded-xl bg-white/70 border border-[#B8C7D1] text-[13.5px] text-[#14283D]';
+
+                    const header = document.createElement('div');
+                    header.className = 'flex items-center justify-between font-bold text-[#1E354D] mb-1';
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.textContent = item.name;
+
+                    const badgeSpan = document.createElement('span');
+                    badgeSpan.className = 'text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#e2f1f8] text-[#1E354D]';
+                    badgeSpan.textContent = item.statusLabel;
+
+                    header.appendChild(nameSpan);
+                    header.appendChild(badgeSpan);
+                    card.appendChild(header);
+
+                    if (item.wish) {
+                        const wishP = document.createElement('p');
+                        wishP.className = 'italic text-[#14283D]/90 leading-snug';
+                        wishP.textContent = `"${item.wish}"`;
+                        card.appendChild(wishP);
+                    }
+
+                    wishesList.appendChild(card);
+                });
+            }
+
+            renderWishes();
+
+            // ==== CẤU HÌNH GỬI LỜI CHÚC LÊN GOOGLE SHEETS ====
+            // Sau khi triển khai Apps Script dạng Web App, dán URL (kết thúc bằng /exec) vào đây.
+            const SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbymUE8dkM7JKBXvypNVR9MePDaAYOJ2WlZttweQa8KSBX-h5sdvlOPkHBrV9ZQwPRKQ/exec';
+
+            function sendToGoogleSheet(payload) {
+                if (!SHEET_WEB_APP_URL || SHEET_WEB_APP_URL.indexOf('http') !== 0) {
+                    // Chưa cấu hình URL -> bỏ qua, không làm gián đoạn trải nghiệm khách
+                    return;
+                }
+                // Dùng text/plain + no-cors để tránh lỗi CORS của Apps Script.
+                // Dữ liệu vẫn được ghi vào Sheet dù không đọc được phản hồi.
+                fetch(SHEET_WEB_APP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                }).catch(function () {
+                    // Bỏ qua lỗi mạng; không chặn khách gửi lời chúc
+                });
+            }
+
+            rsvpForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = nameInput.value.trim();
+                const wish = wishInput.value.trim();
+                const attendance = attendanceSelect.value;
+
+                if (!name) {
+                    feedbackBox.classList.remove('hidden');
+                    feedbackText.textContent = 'Bạn vui lòng nhập tên của mình để Cảnh tiện tiếp đón nháaaaa !';
+                    nameInput.focus();
+                    return;
+                }
+
+                if (!attendance) {
+                    feedbackBox.classList.remove('hidden');
+                    feedbackText.textContent = 'Bạn vui lòng chọn trạng thái tham dự nhé!';
+                    attendanceSelect.focus();
+                    return;
+                }
+
+                const statusMap = {
+                    yes: 'Sẽ tham dự',
+                    maybe: 'Sẽ sắp xếp',
+                    no: 'Gửi lời chúc'
+                };
+
+                const statusLabel = statusMap[attendance] || 'Đã xác nhận';
+
+                // Lưu cục bộ để hiển thị lại trên chính máy này
+                savedWishes.push({
+                    name: name,
+                    wish: wish,
+                    statusLabel: statusLabel,
+                    timestamp: Date.now()
+                });
+
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedWishes));
+                } catch (err) {
+                    // Bỏ qua nếu trình duyệt chặn storage
+                }
+
+                renderWishes();
+
+                // Gửi dữ liệu về Google Sheets của chủ thiệp
+                sendToGoogleSheet({
+                    name: name,
+                    wish: wish,
+                    attendance: attendance,
+                    statusLabel: statusLabel,
+                    submittedAt: new Date().toLocaleString('vi-VN')
+                });
+
+                // Hiển thị thông báo cảm ơn dịu dàng
+                feedbackBox.classList.remove('hidden');
+                if (attendance === 'no') {
+                    feedbackText.textContent = `Cảm ơn ${name} đã gửi lời chúc tốt đẹp đến Thế Cảnh! Rất mong sẽ có dịp gặp lại bạn sớm nhé.`;
+                } else {
+                    feedbackText.textContent = `Cảm ơn ${name} đã xác nhận! Hẹn gặp bạn vào 7:30 Thứ Sáu, ngày 15/01/2027 tại Đại học Công Nghệ thành phố Hồ Chí Minh (HUTECH) nhé!`;
+                }
+
+                rsvpForm.reset();
+            });
+
+            /* =====================================================
+               4. NHẠC NỀN TỪ FILE ÂM THANH TRONG MÁY
+            ===================================================== */
+            const musicBtn = document.getElementById('music-toggle');
+            const iconOff = document.getElementById('icon-sound-off');
+            const iconOn = document.getElementById('icon-sound-on');
+
+            // Đặt tên file nhạc cho khớp với file bạn copy vào thư mục "My graduation"
+            // Ví dụ file tên "nhac-nen.mp3" thì để nguyên như dưới đây.
+            const MUSIC_FILE = 'media.m4a';
+
+            const bgMusic = new Audio(MUSIC_FILE);
+            bgMusic.loop = true;      // phát lặp lại
+            bgMusic.volume = 0.6;     // âm lượng 0.0 - 1.0
+
+            function updateMusicUI(playing) {
+                if (playing) {
+                    iconOff.classList.add('hidden');
+                    iconOn.classList.remove('hidden');
+                    musicBtn.classList.add('music-playing');
+                } else {
+                    iconOn.classList.add('hidden');
+                    iconOff.classList.remove('hidden');
+                    musicBtn.classList.remove('music-playing');
+                }
+            }
+
+            function toggleMusic() {
+                if (bgMusic.paused) {
+                    bgMusic.play()
+                        .then(() => updateMusicUI(true))
+                        .catch((error) => console.error('Không thể phát nhạc:', error));
+                } else {
+                    bgMusic.pause();
+                    updateMusicUI(false);
+                }
+            }
+
+            musicBtn.addEventListener('click', toggleMusic);
+
+            /* =====================================================
+               5. MỞ MÀN
+                  Rèm đỏ đô tách đôi mở sang 2 bên để lộ ảnh nền
+                  (zoom-out nhẹ), dải băng dọc và chữ hiện lên lần
+                  lượt, rồi tự động cuộn mượt xuống phần thiệp bên dưới.
+            ===================================================== */
+            const openingSection = document.getElementById('opening');
+            const inviteSection = document.getElementById('invite-section');
+
+            let openingAutoScrollTimer = null;
+            let openingInterrupted = false;
+
+            // Khách tự cuộn tay -> dừng việc tự động cuộn xuống
+            function stopOpeningAutoScroll() {
+                openingInterrupted = true;
+                clearTimeout(openingAutoScrollTimer);
+            }
+            window.addEventListener('wheel', stopOpeningAutoScroll, { passive: true });
+            window.addEventListener('touchmove', stopOpeningAutoScroll, { passive: true });
+
+            function playOpening() {
+                // 1. Rèm trượt sang phải + ảnh nền zoom-out nhẹ
+                setTimeout(() => openingSection.classList.add('opened', 'curtain-open'), 400);
+                // 2. Dải băng dọc hiện ra
+                setTimeout(() => openingSection.classList.add('sash-in'), 1250);
+                // 3. Chữ hiện lên lần lượt
+                setTimeout(() => openingSection.classList.add('text-in'), 1700);
+                // 4. Tự động cuộn mượt xuống phần thiệp
+                openingAutoScrollTimer = setTimeout(() => {
+                    if (!openingInterrupted) {
+                        inviteSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 3500);
+            }
+
+            if (document.readyState === 'complete') {
+                playOpening();
+            } else {
+                window.addEventListener('load', playOpening);
+            }
+        });
+    </script>
+</body>
+</html>
